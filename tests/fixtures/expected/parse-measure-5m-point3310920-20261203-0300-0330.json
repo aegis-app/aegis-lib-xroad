@@ -1,0 +1,162 @@
+{
+ "observations": [
+  {
+   "pointId": "3310920",
+   "layer": "counter",
+   "roadType": "3",
+   "bureauCode": 83,
+   "lat": 35.74888073,
+   "lon": 139.6969986,
+   "timeCode": 202612030300,
+   "observedAt": "2026-12-03T03:00:00+09:00",
+   "up": {
+    "volume": 21,
+    "small": 14,
+    "large": 5,
+    "unknown": 2
+   },
+   "down": {
+    "volume": 26,
+    "small": 22,
+    "large": 2,
+    "unknown": 2
+   }
+  },
+  {
+   "pointId": "3310920",
+   "layer": "counter",
+   "roadType": "3",
+   "bureauCode": 83,
+   "lat": 35.74888073,
+   "lon": 139.6969986,
+   "timeCode": 202612030305,
+   "observedAt": "2026-12-03T03:05:00+09:00",
+   "up": {
+    "volume": 25,
+    "small": 18,
+    "large": 4,
+    "unknown": 3
+   },
+   "down": {
+    "volume": 27,
+    "small": 20,
+    "large": 3,
+    "unknown": 4
+   }
+  },
+  {
+   "pointId": "3310920",
+   "layer": "counter",
+   "roadType": "3",
+   "bureauCode": 83,
+   "lat": 35.74888073,
+   "lon": 139.6969986,
+   "timeCode": 202612030310,
+   "observedAt": "2026-12-03T03:10:00+09:00",
+   "up": {
+    "volume": 24,
+    "small": 18,
+    "large": 6,
+    "unknown": 0
+   },
+   "down": {
+    "volume": 36,
+    "small": 28,
+    "large": 5,
+    "unknown": 3
+   }
+  },
+  {
+   "pointId": "3310920",
+   "layer": "counter",
+   "roadType": "3",
+   "bureauCode": 83,
+   "lat": 35.74888073,
+   "lon": 139.6969986,
+   "timeCode": 202612030315,
+   "observedAt": "2026-12-03T03:15:00+09:00",
+   "up": {
+    "volume": 16,
+    "small": 15,
+    "large": 1,
+    "unknown": 0
+   },
+   "down": {
+    "volume": 35,
+    "small": 24,
+    "large": 6,
+    "unknown": 5
+   }
+  },
+  {
+   "pointId": "3310920",
+   "layer": "counter",
+   "roadType": "3",
+   "bureauCode": 83,
+   "lat": 35.74888073,
+   "lon": 139.6969986,
+   "timeCode": 202612030320,
+   "observedAt": "2026-12-03T03:20:00+09:00",
+   "up": {
+    "volume": 31,
+    "small": 24,
+    "large": 5,
+    "unknown": 2
+   },
+   "down": {
+    "volume": 37,
+    "small": 30,
+    "large": 6,
+    "unknown": 1
+   }
+  },
+  {
+   "pointId": "3310920",
+   "layer": "counter",
+   "roadType": "3",
+   "bureauCode": 83,
+   "lat": 35.74888073,
+   "lon": 139.6969986,
+   "timeCode": 202612030325,
+   "observedAt": "2026-12-03T03:25:00+09:00",
+   "up": {
+    "volume": 22,
+    "small": 16,
+    "large": 5,
+    "unknown": 1
+   },
+   "down": {
+    "volume": 23,
+    "small": 19,
+    "large": 2,
+    "unknown": 2
+   }
+  },
+  {
+   "pointId": "3310920",
+   "layer": "counter",
+   "roadType": "3",
+   "bureauCode": 83,
+   "lat": 35.74888073,
+   "lon": 139.6969986,
+   "timeCode": 202612030330,
+   "observedAt": "2026-12-03T03:30:00+09:00",
+   "up": {
+    "volume": 30,
+    "small": 24,
+    "large": 6,
+    "unknown": 0
+   },
+   "down": {
+    "volume": 27,
+    "small": 22,
+    "large": 2,
+    "unknown": 3
+   }
+  }
+ ],
+ "skipped": 0,
+ "totalFeatures": 7,
+ "numberMatched": 7,
+ "numberReturned": 7
+}
