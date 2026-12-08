@@ -52,19 +52,22 @@ test("中央値と比率丸めの基礎", () => {
   assert.equal(roundRatio(0.375), 0.375);
 });
 
-test("ベースライン: 実測2日分 (各12標本) で平常値が実測の中央値と一致する", () => {
+test("ベースライン: 実測2日分で平常値が日別中央値の中央値と一致する", () => {
   const store = storeWithHistory();
   // 2026-11-19・11-26 はどちらも木曜 (4)、13時台
   const up = store.typicalFor("3310920", "up", 4, 13);
   assert.ok(up);
   assert.equal(up.samples, 24);
   assert.equal(up.days, 2);
-  // 上り24標本の中央値 (手計算): (80+81)/2
-  assert.equal(up.typical, 80.5);
+  // 日別中央値 (手計算): 11-19 は (83+87)/2 = 85、11-26 は
+  // (75+80)/2 = 77.5。平常値 = その中央値 (85+77.5)/2 = 81.25
+  // (v0.1.1 の日別集約。DESIGN.md §4)
+  assert.equal(up.typical, 81.25);
   const down = store.typicalFor("3310920", "down", 4, 13);
   assert.ok(down);
-  // 下り24標本の中央値 (手計算): (84+85)/2
-  assert.equal(down.typical, 84.5);
+  // 下りの日別中央値 (手計算): 11-19 は 83、11-26 は 86.5 →
+  // 平常値 (83+86.5)/2 = 84.75
+  assert.equal(down.typical, 84.75);
   // 別の曜日・時間帯は標本が無いため判定不能
   assert.equal(store.typicalFor("3310920", "up", 3, 13), null);
   assert.equal(store.typicalFor("3310920", "up", 4, 14), null);
@@ -98,7 +101,7 @@ test("下限ルール: 片方向が常時0の実在 CCTV 点 (3810080) は持続
   assert.equal(up.typical, 0);
   const down = store.typicalFor("3810080", "down", 4, 13);
   assert.ok(down);
-  // 下り24標本の中央値 (手計算)
+  // 下りの日別中央値は両日とも 110 (手計算) → 平常値も 110
   assert.equal(down.typical, 110);
   // 当日分 (上り0が7スロット連続) を流しても発火しない
   const today = observations("measure-5m-img-point3810080-20261203-1300-1330.json", "cctv");
@@ -125,9 +128,10 @@ test("発火シナリオ (実測値の組み立て): 深夜の実測低交通量
   assert.equal(up.kind, "traffic-anomaly");
   assert.equal(up.key, "traffic-anomaly:3310920:up:202612031325");
   assert.equal(up.observedVolume, 30);
-  // 1スロット目の標本が加わった25標本の中央値
-  assert.equal(up.typicalVolume, 80);
-  assert.equal(up.ratio, 0.375);
+  // 日別中央値 [85, 77.5] に当日途中経過 (22) が加わった
+  // 3日分の中央値 = 77.5 (v0.1.1 の日別集約。DESIGN.md §4)
+  assert.equal(up.typicalVolume, 77.5);
+  assert.equal(up.ratio, 0.387);
   assert.equal(up.baselineSamples, 25);
   assert.equal(up.baselineDays, 3);
   assert.equal(up.streakSlots, 2);
@@ -137,8 +141,9 @@ test("発火シナリオ (実測値の組み立て): 深夜の実測低交通量
   const down = fired.find((d) => d.direction === "down");
   assert.ok(down);
   assert.equal(down.observedVolume, 27);
-  assert.equal(down.typicalVolume, 84);
-  assert.equal(down.ratio, 0.321);
+  // 下りも同様に [83, 86.5, 23] の中央値 = 83
+  assert.equal(down.typicalVolume, 83);
+  assert.equal(down.ratio, 0.325);
   // 3スロット目 (実測 03:15 の上り16/下り35 を組み立て):
   // 上りは継続して同じキーで更新され、下りは比率が戻って
   // 継続が切れる
@@ -148,9 +153,10 @@ test("発火シナリオ (実測値の組み立て): 深夜の実測低交通量
   assert.equal(third[0].key, "traffic-anomaly:3310920:up:202612031325");
   assert.equal(third[0].streakSlots, 3);
   assert.equal(third[0].observedVolume, 16);
-  // 26標本 (実測24 + 組み立て2) の中央値は (80+80)/2 = 80
-  assert.equal(third[0].typicalVolume, 80);
-  assert.equal(third[0].ratio, 0.2);
+  // 当日途中経過が [22, 30] の中央値 26 に育っても、日別
+  // 中央値 [85, 77.5, 26] の中央値は 77.5 のまま
+  assert.equal(third[0].typicalVolume, 77.5);
+  assert.equal(third[0].ratio, 0.206);
 });
 
 test("回復で継続が切れる: 低下→通常→低下では発火しない", () => {

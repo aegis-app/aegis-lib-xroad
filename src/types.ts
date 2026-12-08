@@ -1,18 +1,17 @@
 // ==========================================
-// 🚗 交通量異常 (xROAD 常時観測交通量) の型
+// 交通量異常 (xROAD 常時観測交通量) の型
 // ==========================================
-// 📌 国土交通省「交通量API」(xROAD の取組として JARTIC が
+// 国土交通省「交通量API」(xROAD の取組として JARTIC が
 // 提供) の常時観測交通量を入力に、観測点・方向ごとの交通量が
 // 平常時 (同一曜日・同一時間帯の中央値) から著しく落ちた状態
 // を「交通量異常」として表す。渋滞の長さそのものではなく、
 // 通行止め・重大な渋滞の兆候を示す代替指標 (プロキシ) で
 // ある (DESIGN.md §1)。封筒 (A2sEventBase) は aegis-lib-core
 // が正で、本ファイルは種別固有の形だけを持つ
-// ⚠️ kind "traffic-anomaly" と経路 "xroad" は aegis-lib-core
-// v0.3.0 時点で EventKind / SourceId へ未収録のため、封筒の
-// 該当フィールドだけを本パッケージで差し替える (fdma v0.1.0
-// と同じ扱い)。core へ収録されたら通常の A2sEventBase 継承
-// へ解消する (DESIGN.md §6 の申し送り)
+// kind "traffic-anomaly" と経路 "xroad" は aegis-lib-core
+// v0.6.0 で EventKind / SourceId へ登録済みのため、v0.1.1
+// からは暫定の差し替えを外し、通常の A2sEventBase 継承に
+// 解消した (DESIGN.md §6 の申し送りの完了)
 import type { A2sEventBase } from "aegis-lib-core";
 
 // 🚗 観測レイヤ (交通量APIの様式)。counter = 様式1 (常設
@@ -69,8 +68,7 @@ export interface XroadPointInfo {
 // 🚗 交通量異常 (観測点・方向ごとに、平常時からの著しい
 // 落ち込みが連続観測で持続した状態。同一視キーは
 // "traffic-anomaly:<観測点コード>:<方向>:<継続開始の時間コード>")
-export interface TrafficAnomalyEvent
-  extends Omit<A2sEventBase, "kind" | "source" | "sources"> {
+export interface TrafficAnomalyEvent extends A2sEventBase {
   kind: "traffic-anomaly";
   source: "xroad";
   sources: Array<"xroad">;
