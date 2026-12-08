@@ -119,6 +119,13 @@ export function weekdayOfTimeCode(timeCode: number): number {
   return new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
 }
 
+// 暦日 (YYYYMMDD の数値) の曜日 (0=日曜〜6=土曜)
+export function weekdayOfDayNum(day: number): number {
+  return new Date(
+    Date.UTC(Math.floor(day / 10000), Math.floor(day / 100) % 100 - 1, day % 100),
+  ).getUTCDay();
+}
+
 // 📅 時間コードの暦日キー ("YYYY-MM-DD"、JST)
 export function dayKeyOfTimeCode(timeCode: number): string {
   const p = timeCodeParts(timeCode);
