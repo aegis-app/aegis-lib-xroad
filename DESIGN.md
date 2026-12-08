@@ -88,7 +88,7 @@ API 由来では常に null)、`lat` / `lon`、`layer` (counter/cctv)、
 を再現する WFS URL)。
 
 📌 **語彙登録の状態**: 本版 (v0.1.0) は core v0.3.0 に依存するが、
-`traffic-anomaly` / `xroad` は core の語彙 (27種別/20情報源) に
+`traffic-anomaly` / `xroad` は core の語彙 (29種別/21情報源) に
 まだ登録されていない。そのため下書き型は core の
 `A2sEventBase` から kind/source/sources を除いた形で本ライブラリ
 内に定義している (fdma v0.1.0 と同じ暫定形)。次の core 増版で
