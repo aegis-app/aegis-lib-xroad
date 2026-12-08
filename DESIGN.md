@@ -88,7 +88,9 @@ API 由来では常に null)、`lat` / `lon`、`layer` (counter/cctv)、
 を再現する WFS URL)。
 
 📌 **語彙登録の状態**: `traffic-anomaly` / `xroad` は
-aegis-lib-core v0.6.0 で語彙 (31種別/24情報源) に登録され、
+aegis-lib-core v0.6.0 で語彙に登録された (登録時点では
+30種別/22情報源。現在の core v0.8.0 の語彙は
+31種別/24情報源)。
 本ライブラリは v0.1.1 で core v0.8.0 へ追随して暫定形を
 外した (`TrafficAnomalyEvent` は通常の `A2sEventBase`
 継承)。ハブ統合はこの版を前提とする (§8)。
